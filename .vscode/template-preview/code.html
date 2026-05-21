@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SymptomFlow | Clinical Precision Assessment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-sm:focus-within {
+            box-shadow: 0 0 15px rgba(93, 230, 255, 0.3);
+        }
+        .glass-card {
+            background: rgba(16, 32, 52, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(69, 70, 77, 0.4);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ffb4ab",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary": "#5de6ff",
+                    "primary-container": "#0f172a",
+                    "on-secondary-fixed-variant": "#004e5a",
+                    "on-error-container": "#ffdad6",
+                    "inverse-surface": "#d3e4fe",
+                    "secondary-container": "#00cbe6",
+                    "surface-tint": "#bec6e0",
+                    "surface": "#031427",
+                    "on-surface": "#d3e4fe",
+                    "surface-container": "#102034",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-on-surface": "#213145",
+                    "on-tertiary": "#2d3133",
+                    "on-secondary-container": "#00515d",
+                    "on-primary-container": "#798098",
+                    "tertiary": "#c4c7c9",
+                    "surface-container-highest": "#26364a",
+                    "surface-dim": "#031427",
+                    "surface-variant": "#26364a",
+                    "on-primary-fixed": "#131b2e",
+                    "tertiary-container": "#15181a",
+                    "outline-variant": "#45464d",
+                    "surface-container-high": "#1b2b3f",
+                    "on-tertiary-container": "#7e8183",
+                    "on-primary": "#283044",
+                    "on-tertiary-fixed": "#191c1e",
+                    "on-background": "#d3e4fe",
+                    "secondary-fixed": "#a2eeff",
+                    "outline": "#909097",
+                    "on-surface-variant": "#c6c6cd",
+                    "primary": "#bec6e0",
+                    "surface-bright": "#2a3a4f",
+                    "on-secondary-fixed": "#001f25",
+                    "on-secondary": "#00363e",
+                    "surface-container-low": "#0b1c30",
+                    "inverse-primary": "#565e74",
+                    "secondary-fixed-dim": "#2fd9f4",
+                    "surface-container-lowest": "#000f21",
+                    "on-error": "#690005",
+                    "tertiary-fixed": "#e0e3e5",
+                    "background": "#031427",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "on-primary-fixed-variant": "#3f465c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "base": "8px",
+                    "stack-lg": "32px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-surface/80 backdrop-blur-md">
+<nav class="flex justify-between items-center h-16 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-2 group cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-[32px]">clinical_notes</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">SymptomFlow</span>
+</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Services</a>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-full font-label-md text-label-md scale-95 active:scale-90 transition-transform hover:brightness-110">Login</button>
+</div>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[819px] flex items-center overflow-hidden px-gutter">
+<!-- Background Decorative Element -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-secondary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-20%] left-[-5%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px]"></div>
+</div>
+<div class="max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-stack-lg items-center relative z-10">
+<div class="lg:col-span-7 flex flex-col items-start gap-stack-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">Medical Intelligence Active</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface leading-tight">
+                        Precise symptom assessment for <span class="text-secondary">calm assurance.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Navigate your health concerns with professional reliability. Our clinical-grade engine provides immediate clarity on your symptoms using advanced medical logic.
+                    </p>
+<div class="flex flex-wrap gap-stack-md mt-stack-md">
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-label-md text-label-md flex items-center gap-2 shadow-lg shadow-secondary/20 hover:scale-[1.02] active:scale-[0.98] transition-all group">
+                            Start Symptom Check
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="border border-secondary text-secondary px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-secondary/5 transition-all">
+                            View Specialist Network
+                        </button>
+</div>
+<div class="flex items-center gap-4 mt-stack-lg pt-stack-lg border-t border-outline-variant w-full md:w-auto">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container overflow-hidden">
+<img alt="Doctor" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAtnU5bgw4U0j7GBO_istDtIJo8GQoZIOn8imtcEvBlYclODNvqtEmR8hTG3ZVZN9JjTDYMt-C_sjHxL0fedBr_8lrIDhrEpY44_xF7VAcXZppzHhTLVOJNQMFEgDXSpIlVbV46R1Hhdc5ScoYXGT5ZpaCwjEPwxkIO8nD1ZwG42EZyM6dCqqQJLyJiq-YZxleCT_lqS0PAZamO8yuYte7XooQnVBH-ke-kf6N0sjl45PEZCBxBW1IaTERt86YOJP7o4ZBvv1OoCg"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container overflow-hidden">
+<img alt="Doctor" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWsFoibx0LekaqgeJXnpWQk2Ut6OX6U_L5s5kFf1e48h61cY3PaFd7TkHTNW0oQ7CctyX--WqrMXuCWiUlxXJvu7m5WNdgLZmTNUpZOdmQGbIjupJ5CMPRxZE9URzS590keOd3EeiY86DuqHiB6V6Zwj8REbBSNWjfplMPnR45IBhK0CKV6cXTBtAAD-2ky3-JnYqAMnEW-LIWXFZGiyfFP7AlrjoMuSwqkTxDz1xQ63xi4zVmeYaa1YVTcKlU6EE1nAupwlshH9g"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container overflow-hidden">
+<img alt="Doctor" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQUg4qASpcCoCS_afLc2AWDccEsaL7v3h3jHxZKGTA_wp8ZaRKLspXsNbrsGp_qkuSfUlaHAei3lML05I2gobIuWJ_ba9ji9ny3TOGiEDnnBKoXy3PcgS-mg05rusQfDzxG1nKKhjxkQnd7qj9rMxU3gmZag37Hed6vf6MLScWIeqpBFYkDjqkIuM68rLsMrtsm5Vw_p3cWZfEUePHIIDIzdlVneEP59eSjV3L6UObN6ppo5WZ1NKWSmQTiJY1l63VbgcVpcOc4X0"/>
+</div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">
+                            Trusted by <span class="text-on-surface font-bold">12,000+</span> medical professionals
+                        </p>
+</div>
+</div>
+<div class="lg:col-span-5 hidden lg:block">
+<div class="glass-card p-base rounded-xl relative group">
+<div class="aspect-[4/5] rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover grayscale-[0.2] brightness-90 group-hover:scale-105 transition-transform duration-700" data-alt="A professional medical environment featuring a high-tech digital interface displaying anatomical data. The scene is bathed in a deep midnight blue palette with glowing cyan accents. A blur of medical equipment in the background suggests a clinical laboratory setting. The mood is highly professional, clean, and authoritative, reflecting clinical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB6NBNoihqJ-eWdvBCqk0dS5gMtik5Nw4oUbmK1F3PozE62dtucSelzrSlqBEgpea0Dm9penc9rKHs1HSJsqg65Al92Hp-7F1dJuoNGhbB4RCAP2pou79aiSwnyTkUj-jcUcNvbeP7fTRDvuTDXM9iW1JnPa_HVa8q_xUYi7IuEyRN6j97MksOtUd7YdaqkG1a16S7nbISP8x09Msl9xrf4GQCt6IRi9eQ2BWexGQWtiQfMJzD7o1uPDfQa_n9pk38SoSGDha1UfQ"/>
+</div>
+<div class="absolute bottom-10 -left-10 glass-card p-stack-md rounded-lg shadow-xl border-secondary/30 max-w-[240px]">
+<div class="flex items-center gap-3">
+<div class="bg-secondary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+</div>
+<div>
+<p class="text-on-surface font-bold text-label-md">Verified Analysis</p>
+<p class="text-on-surface-variant text-label-sm">Clinical accuracy score: 98.4%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How it Works (Bento Grid) -->
+<section class="py-stack-lg px-gutter max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Precision Workflow</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Our three-step process is designed to deliver immediate health insights with professional accuracy.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Step 1 -->
+<div class="glass-card p-8 rounded-xl border-l-4 border-l-secondary hover:translate-y-[-4px] transition-all">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary">checklist</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-on-surface">Input Symptoms</h3>
+<p class="text-on-surface-variant font-body-md">Log your primary symptoms through our intuitive interface. We use smart-tagging to ensure every detail is captured precisely.</p>
+</div>
+<!-- Step 2 -->
+<div class="glass-card p-8 rounded-xl border-l-4 border-l-secondary/60 hover:translate-y-[-4px] transition-all">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary">analytics</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-on-surface">AI Diagnostics</h3>
+<p class="text-on-surface-variant font-body-md">Our engine cross-references your input with millions of anonymized clinical data points to find the closest medical matches.</p>
+</div>
+<!-- Step 3 -->
+<div class="glass-card p-8 rounded-xl border-l-4 border-l-secondary/20 hover:translate-y-[-4px] transition-all">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary">medical_services</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-on-surface">Action Plan</h3>
+<p class="text-on-surface-variant font-body-md">Receive a comprehensive report with recommended next steps, triage levels, and relevant specialist suggestions.</p>
+</div>
+</div>
+</section>
+<!-- Trust & Security -->
+<section class="bg-surface-container py-24 mt-24">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Uncompromising Security &amp; Compliance</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                            Your health data is your most sensitive asset. SymptomFlow utilizes bank-grade encryption and strict adherence to global health data standards.
+                        </p>
+<div class="space-y-6">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">shield_lock</span>
+<div>
+<h4 class="font-bold text-on-surface">HIPAA &amp; GDPR Compliant</h4>
+<p class="text-label-md text-on-surface-variant">Fully meeting the highest international standards for medical data privacy and protection.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">enhanced_encryption</span>
+<div>
+<h4 class="font-bold text-on-surface">256-bit AES Encryption</h4>
+<p class="text-label-md text-on-surface-variant">All transmission and storage of symptom data is secured with industry-leading encryption protocols.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">person_check</span>
+<div>
+<h4 class="font-bold text-on-surface">Doctor-Verified Algorithms</h4>
+<p class="text-label-md text-on-surface-variant">Our clinical logic is audited quarterly by a board-certified panel of medical experts.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-high p-8 rounded-xl flex flex-col items-center text-center">
+<span class="text-headline-xl text-secondary font-bold mb-2">99.9%</span>
+<span class="text-label-md text-on-surface-variant">Uptime Reliability</span>
+</div>
+<div class="bg-surface-container-high p-8 rounded-xl flex flex-col items-center text-center mt-8">
+<span class="text-headline-xl text-secondary font-bold mb-2">ISO</span>
+<span class="text-label-md text-on-surface-variant">27001 Certified</span>
+</div>
+<div class="bg-surface-container-high p-8 rounded-xl flex flex-col items-center text-center">
+<span class="text-headline-xl text-secondary font-bold mb-2">Zero</span>
+<span class="text-label-md text-on-surface-variant">Data Breaches</span>
+</div>
+<div class="bg-surface-container-high p-8 rounded-xl flex flex-col items-center text-center mt-8">
+<span class="text-headline-xl text-secondary font-bold mb-2">24/7</span>
+<span class="text-label-md text-on-surface-variant">Security Monitoring</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-gutter">
+<div class="max-w-container-max mx-auto bg-gradient-to-br from-surface-container-highest to-surface-container rounded-[2rem] p-12 text-center border border-outline-variant/30 relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #5de6ff 1px, transparent 0); background-size: 24px 24px;"></div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-6">Ready to find clarity?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mb-10">
+                    Join thousands of patients who trust SymptomFlow for immediate, accurate health assessments.
+                </p>
+<div class="flex justify-center gap-4">
+<button class="bg-secondary text-on-secondary px-10 py-4 rounded-lg font-label-md text-label-md hover:scale-105 active:scale-95 transition-all">Start My Free Assessment</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-stack-lg bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center py-stack-lg px-gutter max-w-container-max mx-auto gap-stack-md">
+<div class="flex flex-col items-center md:items-start gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">clinical_notes</span>
+<span class="font-headline-md text-headline-md text-on-surface">SymptomFlow</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-tertiary-container max-w-[300px] text-center md:text-left">
+                    © 2024 SymptomFlow Medical Group. For emergency use only.
+                </p>
+</div>
+<div class="flex flex-wrap justify-center gap-stack-lg">
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-secondary transition-colors" href="#">Medical Disclaimer</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-secondary transition-colors" href="#">Contact Support</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-secondary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Subtle glow effect following the mouse for desktop
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth) * 100;
+                const y = (e.clientY / window.innerHeight) * 100;
+                document.body.style.setProperty('--mouse-x', `${x}%`);
+                document.body.style.setProperty('--mouse-y', `${y}%`);
+            });
+        }
+    </script>
+</body></html>

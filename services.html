@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Symptom Checker</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/services.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="js/auth-guard.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link active" href="services.html">Services</a>
+    </nav>
+    <a class="login-btn" href="index.html">Logout</a>
+  </header>
+
+  <main>
+    <section class="page-section">
+      <h1 class="section-title">Services</h1>
+      <p class="section-copy">Choose a service to open the tool you need.</p>
+
+      <div class="service-grid">
+        <button class="service-card" data-service="doctor">
+          <span class="service-icon">D</span>
+          <h3>Find Doctor</h3>
+          <p>Open maps and emergency links to find nearby hospitals or doctors.</p>
+        </button>
+
+        <button class="service-card" data-service="ai">
+          <span class="service-icon">AI</span>
+          <h3>AI Assistance</h3>
+          <p>Ask health questions and get general medical information.</p>
+        </button>
+
+        <button class="service-card" data-service="symptom">
+          <span class="service-icon">+</span>
+          <h3>Symptom Checker</h3>
+          <p>Enter symptoms and receive possible condition matches.</p>
+        </button>
+
+        <button class="service-card" data-service="family">
+          <span class="service-icon">F</span>
+          <h3>Family Health</h3>
+          <p>Open profiles for children, husband, mother, and father.</p>
+        </button>
+
+        <button class="service-card" data-service="insights">
+          <span class="service-icon">D</span>
+          <h3>Daily Health Insights</h3>
+          <p>Quick daily health reminders and next-step shortcuts.</p>
+        </button>
+      </div>
+
+      <div class="tool-panel" id="doctorPanel">
+        <div class="panel-head">
+          <h2>Find Doctor</h2>
+          <button class="close-tool">Back to services</button>
+        </div>
+        <p class="section-copy">
+          Use these links to find medical help near you. For emergencies, call your local emergency number.
+        </p>
+        <div class="link-list">
+          <a href="https://www.google.com/maps/search/doctors+near+me" target="_blank" rel="noopener">Search doctors near me</a>
+          <a href="https://www.google.com/maps/search/hospitals+near+me" target="_blank" rel="noopener">Search hospitals near me</a>
+          <a href="https://www.google.com/maps/search/emergency+room+near+me" target="_blank" rel="noopener">Search emergency rooms near me</a>
+          <a href="tel:112">Call emergency number 112</a>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="aiPanel">
+        <div class="panel-head">
+          <h2>AI Assistance</h2>
+          <button class="close-tool">Back to services</button>
+        </div>
+        <div class="chat-window" id="chatWindow">
+          <div class="chat-message ai">Hi, I am your AI medical information assistant. Tell me the patient's symptoms, age, and how long this has been happening.</div>
+        </div>
+        <div class="chat-input">
+          <textarea id="chatInput" rows="2" placeholder="Example: I have fever and cough for 2 days..."></textarea>
+          <button class="primary-btn" id="sendChatBtn">Send</button>
+        </div>
+        <div class="disclaimer">
+          This AI gives general information only and cannot replace a qualified doctor.
+        </div>
+      </div>
+
+      <div class="tool-panel" id="symptomPanel">
+        <div class="panel-head">
+          <h2>Symptom Checker</h2>
+          <button class="close-tool">Back to services</button>
+        </div>
+
+        <label for="symptomBox">Patient symptoms:</label>
+        <textarea id="symptomBox" placeholder="Example: I have a fever, sore throat, and headache for 3 days..."></textarea>
+
+        <label for="patientDescription">Patient description (optional):</label>
+        <textarea id="patientDescription" placeholder="Example: Patient is 25 years old, symptoms started 3 days ago, pain is mild..."></textarea>
+
+        <label>Or tap common symptoms:</label>
+        <div class="tag-row">
+          <span class="tag" data-symptom="fever">Fever</span>
+          <span class="tag" data-symptom="headache">Headache</span>
+          <span class="tag" data-symptom="cough">Cough</span>
+          <span class="tag" data-symptom="sore throat">Sore throat</span>
+          <span class="tag" data-symptom="fatigue">Fatigue</span>
+          <span class="tag" data-symptom="nausea">Nausea</span>
+          <span class="tag" data-symptom="body aches">Body aches</span>
+          <span class="tag" data-symptom="runny nose">Runny nose</span>
+          <span class="tag" data-symptom="dizziness">Dizziness</span>
+          <span class="tag" data-symptom="chest pain">Chest pain</span>
+        </div>
+
+        <button class="primary-btn" id="checkBtn">Check symptoms</button>
+
+        <div class="results" id="results">
+          <p id="loadingMsg">Analyzing your symptoms...</p>
+          <div id="resultList"></div>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="familyPanel">
+        <div class="panel-head">
+          <h2>Family Health</h2>
+          <button class="close-tool">Back to services</button>
+        </div>
+        <div class="profile-grid">
+          <button class="profile-button" data-family-member="Children">Children</button>
+          <button class="profile-button" data-family-member="Husband">Husband</button>
+          <button class="profile-button" data-family-member="Mother">Mother</button>
+          <button class="profile-button" data-family-member="Father">Father</button>
+        </div>
+      </div>
+
+      <div class="tool-panel" id="insightsPanel">
+        <div class="panel-head">
+          <h2>Daily Health Insights</h2>
+          <button class="close-tool">Back to services</button>
+        </div>
+        <div class="insight-grid">
+          <div><strong>Hydration</strong><p>Drink water regularly, especially during fever or stomach upset.</p></div>
+          <div><strong>Sleep</strong><p>Rest helps recovery and makes symptom changes easier to notice.</p></div>
+          <div><strong>Warning Signs</strong><p>Chest pain, breathing trouble, fainting, or sudden weakness needs urgent care.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/services.js"></script>
+  <script src="js/ai-assistance.js"></script>
+  <script src="js/symptom-checker.js"></script>
+  <script src="js/logout.js"></script>
+</body>
+</html>

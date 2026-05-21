@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --background: #031427;
+  --surface: #102034;
+  --surface-low: #0b1c30;
+  --surface-high: #1b2b3f;
+  --surface-highest: #26364a;
+  --text: #d3e4fe;
+  --muted: #c6c6cd;
+  --outline: #45464d;
+  --cyan: #5de6ff;
+  --cyan-strong: #00cbe6;
+  --cyan-dark: #00363e;
+  --danger: #ffb4ab;
+  --warning: #ffd37a;
+  --green: #5df0a1;
+  --ink: var(--text);
+  --blue: var(--cyan);
+  --blue-2: var(--cyan-strong);
+  --line: var(--outline);
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(93, 230, 255, 0.08), transparent 34rem),
+    radial-gradient(circle at 6% 46%, rgba(190, 198, 224, 0.08), transparent 28rem),
+    var(--background);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+main {
+  min-height: calc(100vh - 72px);
+}
+
+label {
+  display: block;
+  margin: 16px 0 8px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+textarea,
+input {
+  width: 100%;
+  padding: 13px 14px;
+  color: var(--text);
+  background: var(--surface-low);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  outline: none;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: rgba(198, 198, 205, 0.68);
+}
+
+textarea {
+  min-height: 118px;
+  resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(93, 230, 255, 0.14), 0 0 18px rgba(93, 230, 255, 0.16);
+}
+
+.primary-btn {
+  width: auto;
+  min-height: 46px;
+  margin-top: 16px;
+  padding: 0 22px;
+  color: var(--cyan-dark);
+  background: var(--cyan);
+  border: 0;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.secondary-btn {
+  min-height: 46px;
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.mt-10 {
+  margin-top: 10px;
+}

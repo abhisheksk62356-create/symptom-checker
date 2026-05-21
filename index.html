@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Symptom Checker</title>
+  <style>
+    /* ── Reset & base ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      min-height: 100vh;
+    }
+
+    /* ── Page wrapper ── */
+    .page {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    #authPage {
+      max-width: none;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 2rem;
+      background:
+        linear-gradient(90deg, rgba(240,248,252,0.2), rgba(240,248,252,0.95)),
+        url("assets/") center / cover no-repeat;
+    }
+    .auth-panel {
+      width: min(100%, 430px);
+      margin-right: clamp(0rem, 6vw, 5rem);
+    }
+    #authPage .hero {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    #authPage .hero h1 {
+      font-size: 2.4rem;
+      color: #0f6f87;
+    }
+    #authPage .hero p {
+      color: #31545d;
+      font-weight: 600;
+    }
+    #authPage .card {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: 0 14px 35px rgba(33, 91, 109, 0.18);
+    }
+    #welcomePage {
+      max-width: none;
+      min-height: 100vh;
+      padding: 0;
+      background: #eaf6f8;
+    }
+    .welcome-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 2rem;
+      background:
+        linear-gradient(90deg, rgba(9, 68, 91, 0.82), rgba(9, 68, 91, 0.18)),
+        url("assets/") center / cover no-repeat;
+    }
+    .welcome-content {
+
+      width: min(100%, 540px);
+      color: white;
+      margin-left: clamp(0rem, 5vw, 4rem);
+    }
+    .welcome-content h1 {
+      font-size: 3rem;
+      line-height: 1.08;
+      margin-bottom: 1rem;
+    }
+    .welcome-content p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #edfaff;
+      margin-bottom: 1rem;
+    }
+    .welcome-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .welcome-actions .btn {
+      width: auto;
+      min-width: 180px;
+    }
+    .welcome-actions .btn.secondary {
+      background: rgba(255,255,255,0.16);
+      color: white;
+      border-color: rgba(255,255,255,0.5);
+    }
+    #mainApp {
+      max-width: none;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      background:
+        linear-gradient(180deg, rgba(6, 24, 46, 0.5), rgba(240,248,252,0.72)),
+        url("assets/") center / cover fixed no-repeat;
+    }
+    #mainApp > .top-bar,
+    #mainApp > .hero,
+    #mainApp > .card,
+    #mainApp > .ai-chat-card,
+    #mainApp > #results {
+      width: min(100%, 700px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #mainApp .hero {
+      text-align: left;
+      padding: 1.2rem 1.4rem;
+      background: rgba(3, 18, 40, 0.52);
+      border: 1px solid rgba(116, 230, 255, 0.35);
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(4, 22, 42, 0.24);
+      backdrop-filter: blur(4px);
+    }
+    #mainApp .tool-label {
+      display: inline-block;
+      margin-bottom: 0.45rem;
+      color: #73f4ff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    #mainApp .hero h1 {
+      color: #ffffff;
+      font-size: 2.35rem;
+    }
+    #mainApp .hero p {
+      color: #e8fbff;
+      line-height: 1.6;
+    }
+    #mainApp .card,
+    #mainApp .ai-chat-card,
+    #mainApp .result-card,
+    #mainApp .loading {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.75);
+      backdrop-filter: blur(6px);
+    }
+    .ai-chat-card {
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .ai-chat-card h2 {
+      color: #0f6f87;
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+    .ai-chat-card > p {
+      color: #456;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .chat-window {
+      height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(242, 249, 250, 0.9);
+      border: 1px solid #c8dfe5;
+      border-radius: 10px;
+    }
+    .chat-message {
+      max-width: 84%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      line-height: 1.45;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+    .chat-message.user {
+      align-self: flex-end;
+      background: #1a7a55;
+      color: white;
+    }
+    .chat-message.ai {
+      align-self: flex-start;
+      background: white;
+      color: #334;
+      border: 1px solid #dbe8e8;
+    }
+    .chat-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-top: 1rem;
+    }
+    .chat-input-row textarea {
+      min-height: 52px;
+      resize: vertical;
+    }
+    .chat-input-row .btn {
+      width: auto;
+      min-width: 110px;
+      margin-top: 0;
+    }
+    .chat-note {
+      margin-top: 0.8rem;
+      color: #5b6668;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    @media (max-width: 700px) {
+      #authPage {
+        justify-content: center;
+        padding: 1rem;
+        background:
+          linear-gradient(180deg, rgba(240,248,252,0.92), rgba(240,248,252,0.98)),
+          url("assets/") center / cover no-repeat;
+      }
+      .auth-panel {
+        margin-right: 0;
+      }
+      .welcome-hero {
+        padding: 1rem;
+        background:
+          linear-gradient(180deg, rgba(9, 68, 91, 0.86), rgba(9, 68, 91, 0.42)),
+          url("assets/") center / cover no-repeat;
+      }
+      .welcome-content {
+        margin-left: 0;
+      }
+      .welcome-content h1 {
+        font-size: 2.2rem;
+      }
+      .welcome-actions .btn {
+        width: 100%;
+      }
+      #mainApp {
+        background:
+          linear-gradient(180deg, rgba(6, 24, 46, 0.58), rgba(240,248,252,0.8)),
+          url("assets/") center / cover no-repeat;
+      }
+      #mainApp .hero {
+        padding: 1rem;
+      }
+      #mainApp .hero h1 {
+        font-size: 2rem;
+      }
+      .chat-input-row {
+        grid-template-columns: 1fr;
+      }
+      .chat-input-row .btn {
+        width: 100%;
+      }
+      .chat-message {
+        max-width: 94%;
+      }
+    }
+
+    /* ── Header ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      color: #1a7a55;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    /* ── Card (white box) ── */
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #444;
+    }
+
+    /* ── Textarea ── */
+    textarea,
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: Arial, sans-serif;
+    }
+    textarea {
+      resize: none;
+    }
+    textarea:focus,
+    input:focus {
+      outline: none;
+      border-color: #1a7a55;
+    }
+    .field-group {
+      margin-top: 1rem;
+    }
+
+    /* ── Common symptom tags ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .tag {
+      padding: 6px 14px;
+      border: 1px solid #ccc;
+      border-radius: 999px;
+      background: #f9f9f9;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+    }
+    .tag:hover { background: #d4f0e4; border-color: #1a7a55; }
+    .tag.active { background: #1a7a55; color: white; border-color: #1a7a55; }
+
+    /* ── Analyze button ── */
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #1a7a55;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #145e41; }
+    .btn:disabled { background: #aaa; cursor: not-allowed; }
+    .btn.secondary {
+      background: #eef3f0;
+      color: #1a7a55;
+      border: 1px solid #bfd8cc;
+    }
+    .btn.secondary:hover { background: #dcebe4; }
+    .auth-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .auth-message {
+      color: #b00020;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+      min-height: 1.2rem;
+      text-align: center;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+    .logout-btn {
+      width: auto;
+      padding: 9px 14px;
+      margin-top: 0;
+      font-size: 0.9rem;
+    }
+
+    /* ── Results area ── */
+    #results { display: none; }
+
+    .result-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border-left: 4px solid #1a7a55;
+    }
+    .result-card h3 { color: #1a7a55; margin-bottom: 0.4rem; }
+    .result-card p { color: #555; font-size: 0.95rem; line-height: 1.6; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .high   { background: #fdd; color: #900; border-left-color: #c00; }
+    .medium { background: #feecc8; color: #7a4800; }
+    .low    { background: #d4f0e4; color: #145e41; }
+
+    /* ── Loading dots ── */
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+    .dots span {
+      display: inline-block;
+      width: 10px; height: 10px;
+      background: #1a7a55;
+      border-radius: 50%;
+      margin: 0 4px;
+      animation: bounce 1.2s infinite;
+    }
+    .dots span:nth-child(2) { animation-delay: 0.2s; }
+    .dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%,80%,100% { transform: scale(0.6); opacity: 0.4; }
+      40%          { transform: scale(1);   opacity: 1;   }
+    }
+
+    /* ── Disclaimer box ── */
+    .disclaimer {
+      background: #fff8e1;
+      border: 1px solid #f5c518;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 1rem;
+    }
+    #mainApp {
+      background: #101312;
+      color: white;
+      max-width: none;
+      padding: 3rem 1.4rem;
+    }
+    .dashboard-top {
+      width: min(100%, 1180px);
+      margin: 0 auto 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .dashboard-top h1 {
+      color: white;
+      font-size: 2.1rem;
+      line-height: 1.1;
+    }
+    .tool-grid {
+      width: min(100%, 1180px);
+      margin: 0 auto 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .tool-card {
+      position: relative;
+      min-height: 250px;
+      padding: 2rem 1.7rem 1.4rem;
+      text-align: left;
+      background: #171a19;
+      color: white;
+      border: 1px solid #222826;
+      border-right: 5px solid #ff5a45;
+      border-bottom: 5px solid #ff5a45;
+      cursor: pointer;
+      transition: transform 0.18s, background 0.18s, border-color 0.18s;
+    }
+    .tool-card:hover,
+    .tool-card.active {
+      transform: translateY(-3px);
+      background: #1d2220;
+      border-right-color: #ff6f5c;
+      border-bottom-color: #ff6f5c;
+    }
+    .tool-icon {
+      color: #ff604d;
+      font-size: 2.2rem;
+      font-weight: 900;
+      display: block;
+      margin-bottom: 3rem;
+    }
+    .tool-number {
+      position: absolute;
+      top: 1.6rem;
+      right: 1.5rem;
+      color: rgba(255, 96, 77, 0.16);
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .tool-card strong {
+      display: block;
+      color: white;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .tool-card small {
+      display: block;
+      min-height: 58px;
+      color: #ffd7d1;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      text-transform: uppercase;
+    }
+    .tool-card em {
+      display: block;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      color: #808684;
+      border-top: 1px solid #242b28;
+      font-size: 0.72rem;
+      font-style: normal;
+    }
+    .dashboard-panel,
+    #mainApp > .ai-chat-card,
+    #mainApp > .card,
+    #mainApp > #results {
+      width: min(100%, 820px);
+      margin: 1.2rem auto;
+      background: rgba(255,255,255,0.94);
+      color: #333;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.7);
+      padding: 1.4rem;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    }
+    .dashboard-panel {
+      display: none;
+    }
+    #mainApp > .card {
+      display: none;
+    }
+    #mainApp > .ai-chat-card {
+      display: none;
+    }
+    #mainApp > .top-bar,
+    #mainApp > .hero {
+      display: none;
+    }
+    .note-output {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: #f4fbf8;
+      border: 1px solid #cfe8dc;
+      color: #24332d;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .hospital-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .hospital-list a {
+      display: block;
+      padding: 14px;
+      color: #0f6f87;
+      background: #f3fbfd;
+      border: 1px solid #cde7ee;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .dashboard-panel,
+    #mainApp > .ai-chat-card,
+    #mainApp > .card,
+    #mainApp > #results {
+      background: #171a19;
+      color: white;
+      border: 1px solid #262d2a;
+      border-right: 5px solid #ff5a45;
+      border-bottom: 5px solid #ff5a45;
+      border-radius: 0;
+    }
+    .dashboard-panel h2,
+    #mainApp > .ai-chat-card h2 {
+      color: white;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    .dashboard-panel p,
+    #mainApp > .ai-chat-card > p,
+    #mainApp > .card p,
+    .dashboard-panel label,
+    #mainApp > .card label {
+      color: #ffd7d1;
+    }
+    .back-btn {
+      width: auto;
+      padding: 10px 16px;
+      margin: 0 0 1rem;
+      background: transparent;
+      color: #ff6f5c;
+      border: 1px solid #ff6f5c;
+      border-radius: 0;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .back-btn:hover {
+      background: #ff5a45;
+      color: #101312;
+    }
+    #mainApp .btn:not(.secondary) {
+      background: #ff5a45;
+      color: #101312;
+      border-radius: 0;
+    }
+    #mainApp .btn:not(.secondary):hover {
+      background: #ff735f;
+    }
+    #mainApp textarea,
+    #mainApp input {
+      border-radius: 0;
+      border-color: #ffad9f;
+    }
+    #authPage {
+      position: relative;
+      overflow: hidden;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 90, 69, 0.16), transparent 36%),
+        linear-gradient(180deg, #101312, #111614);
+      color: white;
+    }
+    #authPage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+    #authPage::after {
+      display: none;
+    }
+    .medical-orbit {
+      display: none;
+    }
+    .login-animation {
+      position: absolute;
+      z-index: 0;
+      width: min(88vw, 760px);
+      height: min(88vw, 760px);
+      pointer-events: none;
+      transform: translateY(-5%);
+      opacity: 0.92;
+    }
+    .lottie-share-frame {
+      position: absolute;
+      z-index: 1;
+      width: min(86vw, 760px);
+      height: min(70vh, 560px);
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      pointer-events: none;
+      opacity: 0.92;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 38px rgba(255, 90, 69, 0.18));
+    }
+    .doctor-glow {
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 90, 69, 0.42), rgba(255, 90, 69, 0.12) 46%, transparent 68%);
+      animation: medicalPulse 5s ease-in-out infinite;
+    }
+    .doctor-orbit {
+      position: absolute;
+      inset: 8%;
+      border: 1px dashed rgba(255, 90, 69, 0.34);
+      border-radius: 50%;
+      animation: medicalRotate 24s linear infinite;
+    }
+    .doctor-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+    .doctor-figure {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 150px;
+      height: 260px;
+      transform: translate(-50%, -50%);
+      animation: doctorFloat 4.5s ease-in-out infinite;
+    }
+    .doctor-head {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 58px;
+      height: 68px;
+      transform: translateX(-50%);
+      background: #f0a3a3;
+      border-radius: 45% 45% 48% 48%;
+      box-shadow: inset -12px 0 rgba(200, 78, 76, 0.22);
+    }
+    .doctor-hair {
+      position: absolute;
+      left: 39px;
+      top: 0;
+      width: 68px;
+      height: 34px;
+      background: #080808;
+      border-radius: 20px 24px 12px 12px;
+      transform: rotate(-5deg);
+    }
+    .doctor-beard {
+      position: absolute;
+      left: 48px;
+      top: 48px;
+      width: 54px;
+      height: 35px;
+      background: #101312;
+      border-radius: 8px 8px 24px 24px;
+    }
+    .doctor-body {
+      position: absolute;
+      left: 36px;
+      top: 92px;
+      width: 78px;
+      height: 150px;
+      background: #16879a;
+      clip-path: polygon(18% 0, 82% 0, 74% 100%, 26% 100%);
+    }
+    .doctor-coat-left,
+    .doctor-coat-right {
+      position: absolute;
+      top: 82px;
+      width: 54px;
+      height: 170px;
+      background: #f5fbfb;
+      border: 1px solid rgba(22, 135, 154, 0.25);
+    }
+    .doctor-coat-left {
+      left: 8px;
+      clip-path: polygon(58% 0, 100% 14%, 72% 100%, 0 100%, 22% 20%);
+      transform: rotate(5deg);
+    }
+    .doctor-coat-right {
+      right: 8px;
+      clip-path: polygon(0 14%, 42% 0, 80% 20%, 100% 100%, 28% 100%);
+      transform: rotate(-5deg);
+    }
+    .doctor-arm {
+      position: absolute;
+      left: -16px;
+      top: 106px;
+      width: 68px;
+      height: 18px;
+      background: #f5fbfb;
+      border-radius: 999px;
+      transform: rotate(-24deg);
+      transform-origin: right center;
+      animation: doctorWave 2.8s ease-in-out infinite;
+    }
+    .doctor-tablet {
+      position: absolute;
+      right: 0;
+      top: 138px;
+      width: 52px;
+      height: 74px;
+      background: #090909;
+      border-radius: 4px;
+      transform: rotate(-9deg);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.24);
+    }
+    .medical-bubble {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: rgba(245, 251, 251, 0.92);
+      color: #16879a;
+      border: 1px solid rgba(22, 135, 154, 0.16);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+      font-weight: 900;
+      font-size: 1.05rem;
+      animation: iconFloat 4.5s ease-in-out infinite;
+    }
+    .medical-bubble:nth-child(4) { top: 9%; left: 33%; animation-delay: 0s; }
+    .medical-bubble:nth-child(5) { top: 12%; right: 25%; animation-delay: 0.35s; }
+    .medical-bubble:nth-child(6) { top: 33%; left: 13%; animation-delay: 0.7s; }
+    .medical-bubble:nth-child(7) { top: 35%; right: 10%; animation-delay: 1.05s; }
+    .medical-bubble:nth-child(8) { bottom: 20%; left: 17%; animation-delay: 1.4s; }
+    .medical-bubble:nth-child(9) { bottom: 19%; right: 18%; animation-delay: 1.75s; }
+    .auth-panel {
+      text-shadow: 0 2px 18px rgba(0,0,0,0.45);
+    }
+    .auth-panel {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 460px);
+      margin-right: 0;
+      text-align: center;
+    }
+    #authPage .hero {
+      text-align: center;
+      margin-bottom: 1.4rem;
+    }
+    #authPage .hero h1 {
+      color: #f2f2f2;
+      font-size: clamp(2.5rem, 8vw, 5.8rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      margin-bottom: 1rem;
+    }
+    #authPage .hero h1 span {
+      color: #ff5a45;
+    }
+    #authPage .hero p {
+      color: #ffd7d1;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    #authPage .quote {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    #authPage .card {
+      text-align: left;
+      background: rgba(23, 26, 25, 0.94);
+      color: white;
+      border: 1px solid #262d2a;
+      border-right: 5px solid #ff5a45;
+      border-bottom: 5px solid #ff5a45;
+      border-radius: 0;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.42);
+      backdrop-filter: blur(8px);
+    }
+    #authPage .card label {
+      color: #ffd7d1;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+    #authPage input {
+      border-radius: 0;
+      border-color: #ffad9f;
+      background: #f7fbfb;
+    }
+    #authPage .btn {
+      background: #ff5a45;
+      color: #101312;
+      border-radius: 0;
+      text-transform: uppercase;
+    }
+    #authPage .btn:hover {
+      background: #ff735f;
+    }
+    #authPage .btn.secondary {
+      background: transparent;
+      color: #ff6f5c;
+      border: 1px solid #ff6f5c;
+    }
+    #authPage .btn.secondary:hover {
+      background: rgba(255,90,69,0.13);
+    }
+    #authPage .auth-message {
+      color: #ffad9f;
+    }
+    @keyframes medicalPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.82; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes medicalRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes doctorFloat {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-14px); }
+    }
+    @keyframes doctorWave {
+      0%, 100% { transform: rotate(-24deg); }
+      50% { transform: rotate(-12deg); }
+    }
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.05); }
+    }
+    @media (max-width: 900px) {
+      .tool-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      #mainApp {
+        padding: 1.5rem 0.8rem;
+      }
+      .dashboard-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page" id="authPage">
+  <img src="images/hero-banner.png" alt="Symptom Checker Hero" style="width:100%; height:auto;"> 
+    <iframe
+      class="lottie-share-frame"
+      src="https://app.lottiefiles.com/share/6ed3f2d8-995c-4774-9fe2-a054fd464385"
+      title="Medical animation"
+      aria-hidden="true"
+    ></iframe>
+    <div class="login-animation" aria-hidden="true">
+      <span class="doctor-glow"></span>
+      <span class="doctor-orbit"></span>
+      <span class="doctor-figure">
+        <span class="doctor-hair"></span>
+        <span class="doctor-head"></span>
+        <span class="doctor-beard"></span>
+        <span class="doctor-body"></span>
+        <span class="doctor-coat-left"></span>
+        <span class="doctor-coat-right"></span>
+        <span class="doctor-arm"></span>
+        <span class="doctor-tablet"></span>
+      </span>
+      <span class="medical-bubble">Pill</span>
+      <span class="medical-bubble">ECG</span>
+      <span class="medical-bubble">Kit</span>
+      <span class="medical-bubble">DNA</span>
+      <span class="medical-bubble">Shot</span>
+      <span class="medical-bubble">Scope</span>
+    </div>
+    <div class="auth-panel">
+      <div class="hero">
+        <h1>Symptom <span>Checker</span></h1>
+        <p class="quote">A good symptom checker is better than a Google search — but it does not replace a doctor</p>
+      </div>
+
+      <div class="card" id="loginCard">
+        <label for="loginUsername">Username:</label>
+        <input id="loginUsername" type="text" placeholder="Enter your username" />
+
+        <div class="field-group">
+          <label for="loginPassword">Password:</label>
+          <input id="loginPassword" type="password" placeholder="Enter your password" />
+        </div>
+
+        <button class="btn" onclick="loginUser()">Login</button>
+        <button class="btn secondary" onclick="showSignup()">New user? Create account</button>
+        <p class="auth-message" id="loginMessage"></p>
+      </div>
+
+      <div class="card" id="signupCard" style="display:none;">
+        <label for="signupUsername">New username:</label>
+        <input id="signupUsername" type="text" placeholder="Choose a username" />
+
+        <div class="field-group">
+          <label for="signupPassword">New password:</label>
+          <input id="signupPassword" type="password" placeholder="Choose a password" />
+        </div>
+
+        <div class="field-group">
+          <label for="signupConfirmPassword">Confirm password:</label>
+          <input id="signupConfirmPassword" type="password" placeholder="Type password again" />
+        </div>
+
+        <div class="auth-actions">
+          <button class="btn" onclick="registerUser()">Sign up</button>
+          <button class="btn secondary" onclick="showLogin()">Back to login</button>
+        </div>
+        <p class="auth-message" id="signupMessage"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="welcomePage" style="display:none;">
+    <div class="welcome-hero">
+      <div class="welcome-content">
+        <h1>Welcome to Symptom Checker</h1>
+        <p>Your health assistant is ready. Start a symptom check when you are ready to describe how you feel.</p>
+        <div class="welcome-actions">
+          <button class="btn" onclick="startMainApp()">Start symptom check</button>
+          <button class="btn secondary" onclick="logoutUser()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="mainApp" style="display:none;">
+
+    <div class="dashboard-top">
+      <div>
+        <span class="tool-label">Medical AI Workspace</span>
+        <h1>Patient Health Tools</h1>
+      </div>
+      <button class="btn secondary logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+
+    <div class="tool-grid">
+      <button class="tool-card" onclick="openDashboardTool('symptom')">
+        <span class="tool-icon">+</span>
+        <span class="tool-number">1</span>
+        <strong>Symptom Checker</strong>
+        <small>Enter patient symptoms and find possible illness matches.</small>
+        <em>OPEN_TOOL</em>
+      </button>
+
+      <button class="tool-card" onclick="openDashboardTool('note')">
+        <span class="tool-icon">N</span>
+        <span class="tool-number">2</span>
+        <strong>Doctor Note</strong>
+        <small>Create a simple note summary from patient details.</small>
+        <em>OPEN_TOOL</em>
+      </button>
+
+      <button class="tool-card" onclick="openDashboardTool('ai')">
+        <span class="tool-icon">AI</span>
+        <span class="tool-number">3</span>
+        <strong>AI Tool</strong>
+        <small>Chat with a medical information assistant.</small>
+        <em>OPEN_TOOL</em>
+      </button>
+
+      <button class="tool-card" onclick="openDashboardTool('hospitals')">
+        <span class="tool-icon">L</span>
+        <span class="tool-number">4</span>
+        <strong>Location</strong>
+        <small>Find nearby hospitals and emergency guidance.</small>
+        <em>OPEN_TOOL</em>
+      </button>
+    </div>
+
+    <div class="dashboard-panel" id="doctorNotePanel">
+      <button class="back-btn" onclick="showDashboard()">Back</button>
+      <h2>Doctor Note</h2>
+      <p>Make a clean note that can be shared with a doctor.</p>
+      <label for="notePatient">Patient details:</label>
+      <textarea id="notePatient" rows="3" placeholder="Name, age, gender, important history"></textarea>
+      <div class="field-group">
+        <label for="noteSymptoms">Symptoms and timeline:</label>
+        <textarea id="noteSymptoms" rows="4" placeholder="Symptoms, when they started, severity, medicines taken"></textarea>
+      </div>
+      <button class="btn" onclick="generateDoctorNote()">Create doctor note</button>
+      <div class="note-output" id="doctorNoteOutput"></div>
+    </div>
+
+    <div class="dashboard-panel" id="hospitalsPanel">
+      <button class="back-btn" onclick="showDashboard()">Back</button>
+      <h2>Location</h2>
+      <p>For serious symptoms, contact emergency services or visit the nearest hospital.</p>
+      <div class="hospital-list">
+        <a href="https://www.google.com/maps/search/hospitals+near+me" target="_blank" rel="noopener">Search hospitals near me</a>
+        <a href="https://www.google.com/maps/search/emergency+room+near+me" target="_blank" rel="noopener">Search emergency rooms near me</a>
+        <a href="tel:112">Call emergency number 112</a>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="top-bar">
+      <button class="btn secondary logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+    <div class="hero">
+      <span class="tool-label">AI Tool</span>
+      <h1>Symptom Checker</h1>
+      <p>Patients can enter their symptoms here. The AI tool will use those symptoms to suggest possible illnesses and simple next-step advice.</p>
+    </div>
+
+    <!-- Chat AI tool -->
+    <div class="ai-chat-card">
+      <button class="back-btn" onclick="showDashboard()">Back</button>
+      <h2>AI Medical Chat</h2>
+      <p>Ask a health question or describe symptoms in a chat, similar to a ChatGPT-style assistant.</p>
+
+      <div class="chat-window" id="chatWindow">
+        <div class="chat-message ai">Hi, I am your AI medical information assistant. Tell me the patient's symptoms, age, and how long this has been happening.</div>
+      </div>
+
+      <div class="chat-input-row">
+        <textarea
+          id="chatInput"
+          rows="2"
+          placeholder="Type a question, for example: I have fever and cough for 2 days..."
+        ></textarea>
+        <button class="btn" id="sendChatBtn" onclick="sendChatMessage()">Send</button>
+      </div>
+
+      <p class="chat-note">This AI gives general information only and cannot replace a qualified doctor.</p>
+    </div>
+
+    <!-- Input card -->
+    <div class="card">
+      <button class="back-btn" onclick="showDashboard()">Back</button>
+      <h2>Symptom Checker</h2>
+      <p>Enter patient symptoms to find possible illness matches.</p>
+      <label for="symptomBox">Patient symptoms:</label>
+      <textarea
+        id="symptomBox"
+        rows="4"
+        placeholder="Example: I have a fever, sore throat, and headache for 3 days..."
+      ></textarea>
+
+      <div class="field-group">
+        <label for="patientDescription">Patient description (optional):</label>
+        <textarea
+          id="patientDescription"
+          rows="3"
+          placeholder="Example: Patient is 25 years old, symptoms started 3 days ago, pain is mild..."
+        ></textarea>
+      </div>
+
+      <p style="margin-top:1rem; font-weight:bold; color:#444;">
+        Or tap common symptoms:
+      </p>
+      <div class="tags" id="tagContainer">
+        <span class="tag" onclick="toggleTag(this, 'fever')">🌡️ Fever</span>
+        <span class="tag" onclick="toggleTag(this, 'headache')">🤕 Headache</span>
+        <span class="tag" onclick="toggleTag(this, 'cough')">😮‍💨 Cough</span>
+        <span class="tag" onclick="toggleTag(this, 'sore throat')">🤧 Sore throat</span>
+        <span class="tag" onclick="toggleTag(this, 'fatigue')">😴 Fatigue</span>
+        <span class="tag" onclick="toggleTag(this, 'nausea')">🤢 Nausea</span>
+        <span class="tag" onclick="toggleTag(this, 'body aches')">🦴 Body aches</span>
+        <span class="tag" onclick="toggleTag(this, 'runny nose')">💧 Runny nose</span>
+        <span class="tag" onclick="toggleTag(this, 'dizziness')">💫 Dizziness</span>
+        <span class="tag" onclick="toggleTag(this, 'chest pain')">💔 Chest pain</span>
+      </div>
+
+      <button class="btn" id="checkBtn" onclick="checkSymptoms()">
+        Check symptoms and find possible illness
+      </button>
+    </div>
+
+    <!-- Results section -->
+    <div id="results">
+
+      <!-- Loading animation -->
+      <div class="loading" id="loadingMsg">
+        <div class="dots">
+          <span></span><span></span><span></span>
+        </div>
+        <p style="margin-top:0.5rem;">Analyzing your symptoms...</p>
+      </div>
+
+      <!-- Results will appear here -->
+      <div id="resultList"></div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // ── Keep track of which tags the user clicked ──
+    let selectedTags = [];
+
+    function hideAllTools() {
+      document.querySelectorAll('.dashboard-panel').forEach(panel => {
+        panel.style.display = 'none';
+      });
+      document.querySelector('#mainApp > .card').style.display = 'none';
+      document.querySelector('#mainApp > .ai-chat-card').style.display = 'none';
+      document.getElementById('results').style.display = 'none';
+    }
+
+    function showDashboard() {
+      hideAllTools();
+      document.querySelector('.dashboard-top').style.display = 'flex';
+      document.querySelector('.tool-grid').style.display = 'grid';
+      document.querySelectorAll('.tool-card').forEach(card => {
+        card.classList.remove('active');
+      });
+    }
+
+    function openDashboardTool(toolName) {
+      hideAllTools();
+      document.querySelector('.dashboard-top').style.display = 'none';
+      document.querySelector('.tool-grid').style.display = 'none';
+
+      if (toolName === 'symptom') {
+        document.querySelector('#mainApp > .card').style.display = 'block';
+      }
+      if (toolName === 'note') {
+        document.getElementById('doctorNotePanel').style.display = 'block';
+      }
+      if (toolName === 'ai') {
+        document.querySelector('#mainApp > .ai-chat-card').style.display = 'block';
+      }
+      if (toolName === 'hospitals') {
+        document.getElementById('hospitalsPanel').style.display = 'block';
+      }
+    }
+
+    function generateDoctorNote() {
+      const patient = document.getElementById('notePatient').value.trim();
+      const symptoms = document.getElementById('noteSymptoms').value.trim();
+      const output = document.getElementById('doctorNoteOutput');
+
+      if (!patient && !symptoms) {
+        alert('Please enter patient details or symptoms first.');
+        return;
+      }
+
+      output.style.display = 'block';
+      output.textContent =
+        'Doctor Note\n\n' +
+        'Patient details:\n' + (patient || 'Not provided') + '\n\n' +
+        'Symptoms and timeline:\n' + (symptoms || 'Not provided') + '\n\n' +
+        'Suggested next step:\nPlease review these symptoms with a qualified doctor for proper medical advice.';
+    }
+
+    function addChatMessage(text, type) {
+      const chatWindow = document.getElementById('chatWindow');
+      const message = document.createElement('div');
+      message.className = 'chat-message ' + type;
+      message.textContent = text;
+      chatWindow.appendChild(message);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+      return message;
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const button = document.getElementById('sendChatBtn');
+      const message = input.value.trim();
+
+      if (!message) {
+        alert('Please type a question for the AI tool.');
+        return;
+      }
+
+      addChatMessage(message, 'user');
+      input.value = '';
+      button.disabled = true;
+      const thinkingMessage = addChatMessage('Thinking...', 'ai');
+
+      try {
+        const response = await fetch('/ai-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'AI chat request failed');
+        }
+
+        thinkingMessage.textContent = data.reply;
+      } catch (error) {
+        thinkingMessage.textContent = error.message || 'Something went wrong. Please try again.';
+      }
+
+      button.disabled = false;
+      input.focus();
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter' && !event.shiftKey && event.target.id === 'chatInput') {
+        event.preventDefault();
+        sendChatMessage();
+      }
+    });
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('symptomUsers') || '{}');
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem('symptomUsers', JSON.stringify(users));
+    }
+
+    function showSignup() {
+      document.getElementById('loginCard').style.display = 'none';
+      document.getElementById('signupCard').style.display = 'block';
+      document.getElementById('loginMessage').textContent = '';
+    }
+
+    function showLogin() {
+      document.getElementById('signupCard').style.display = 'none';
+      document.getElementById('loginCard').style.display = 'block';
+      document.getElementById('signupMessage').textContent = '';
+    }
+
+    function showMainApp() {
+      document.getElementById('authPage').style.display = 'none';
+      document.getElementById('welcomePage').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'block';
+      showDashboard();
+    }
+
+    function showWelcomePage() {
+      document.getElementById('authPage').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'none';
+      document.getElementById('welcomePage').style.display = 'block';
+    }
+
+    function startMainApp() {
+      showMainApp();
+    }
+
+    function showAuthPage() {
+      document.getElementById('mainApp').style.display = 'none';
+      document.getElementById('welcomePage').style.display = 'none';
+      document.getElementById('authPage').style.display = 'block';
+      showLogin();
+    }
+
+    function loginUser() {
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const users = getUsers();
+
+      if (!username || !password) {
+        document.getElementById('loginMessage').textContent = 'Please enter username and password.';
+        return;
+      }
+
+      if (!users[username] || users[username].password !== password) {
+        document.getElementById('loginMessage').textContent = 'Wrong username or password.';
+        return;
+      }
+
+      localStorage.setItem('loggedInUser', username);
+      showMainApp();
+    }
+
+    function registerUser() {
+      const username = document.getElementById('signupUsername').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('signupConfirmPassword').value;
+      const users = getUsers();
+
+      if (!username || !password || !confirmPassword) {
+        document.getElementById('signupMessage').textContent = 'Please fill all fields.';
+        return;
+      }
+
+      if (password.length < 4) {
+        document.getElementById('signupMessage').textContent = 'Password must be at least 4 characters.';
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        document.getElementById('signupMessage').textContent = 'Passwords do not match.';
+        return;
+      }
+
+      if (users[username]) {
+        document.getElementById('signupMessage').textContent = 'Username already exists.';
+        return;
+      }
+
+      users[username] = { password };
+      saveUsers(users);
+      localStorage.setItem('loggedInUser', username);
+      showMainApp();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('loggedInUser');
+      resetPage();
+      showAuthPage();
+    }
+
+    if (localStorage.getItem('loggedInUser')) {
+      showMainApp();
+    }
+
+    function toggleTag(element, symptomName) {
+      if (element.classList.contains('active')) {
+        // Already selected → deselect it
+        element.classList.remove('active');
+        selectedTags = selectedTags.filter(s => s !== symptomName);
+      } else {
+        // Not selected → select it
+        element.classList.add('active');
+        selectedTags.push(symptomName);
+      }
+    }
+
+    // ── Build the full symptom text from textarea + tags ──
+    function getAllSymptoms() {
+      const typed  = document.getElementById('symptomBox').value.trim();
+      const description = document.getElementById('patientDescription').value.trim();
+      const tagged = selectedTags.join(', ');
+      const parts = [];
+
+      if (typed) parts.push('Symptoms: ' + typed);
+      if (tagged) parts.push('Selected symptoms: ' + tagged);
+      if (description) parts.push('Patient description: ' + description);
+
+      return parts.join('. ');
+    }
+
+    // ── Main function: called when button is clicked ──
+    async function checkSymptoms() {
+      const symptoms = getAllSymptoms();
+
+      // Check if user entered anything
+      if (!symptoms) {
+        alert('Please describe your symptoms or tap a tag above!');
+        return;
+      }
+
+      // Disable button and show results area
+      document.getElementById('checkBtn').disabled = true;
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('loadingMsg').style.display = 'block';
+      document.getElementById('resultList').innerHTML = '';
+
+      try {
+        // Call our backend. The backend talks to Claude with the API key.
+        const response = await fetch('/check-symptoms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ symptoms })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Backend request failed');
+        }
+
+        const illnesses = data.illnesses;
+
+        // ── Build the result HTML ──
+        let html = '<h2 style="margin-bottom:1rem;color:#333;">Possible conditions:</h2>';
+
+        illnesses.forEach(function(illness) {
+          const badgeClass = illness.match === 'High'
+            ? 'high' : illness.match === 'Medium'
+            ? 'medium' : 'low';
+
+          html += `
+            <div class="result-card ${illness.match === 'High' ? 'high' : ''}">
+              <span class="badge ${badgeClass}">${illness.match} match</span>
+              <h3>${illness.name}</h3>
+              <p>${illness.why}</p>
+              <p style="margin-top:0.5rem;">
+                <strong>Advice:</strong> ${illness.advice}
+              </p>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="disclaimer">
+            ⚠️ <strong>Important:</strong> This is for general information only.
+            It is NOT a medical diagnosis. Please visit a qualified doctor for
+            proper evaluation and treatment.
+          </div>
+          <button class="btn" style="margin-top:1rem;" onclick="resetPage()">
+            🔄 Check different symptoms
+          </button>
+        `;
+
+        document.getElementById('resultList').innerHTML = html;
+
+      } catch (error) {
+        document.getElementById('resultList').innerHTML =
+          '<p style="color:red; text-align:center;">' +
+          (error.message || 'Something went wrong. Please try again.') +
+          '</p>';
+        console.error(error);
+      }
+
+      // Hide loading, re-enable button
+      document.getElementById('loadingMsg').style.display = 'none';
+      document.getElementById('checkBtn').disabled = false;
+    }
+
+    // ── Reset everything ──
+    function resetPage() {
+      document.getElementById('symptomBox').value = '';
+      document.getElementById('patientDescription').value = '';
+      selectedTags = [];
+      document.querySelectorAll('.tag.active')
+              .forEach(t => t.classList.remove('active'));
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('resultList').innerHTML = '';
+    }
+  </script>
+
+</body>
+</html>
